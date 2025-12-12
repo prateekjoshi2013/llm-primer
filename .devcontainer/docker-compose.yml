@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  datascience:
+    build: .
+    ports:
+      - "8888:8888"
+      - "6006:6006"
+      - "5000:5000"
+    volumes:
+      - ..:/workspaces/llm-primer:cached
+      - conda-cache:/opt/conda/envs/myenv/lib/python3.11/site-packages
+      - pip-cache:/root/.cache/pip
+    command: jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token='' --NotebookApp.password=''
+
+volumes:
+  conda-cache:
+  pip-cache:
